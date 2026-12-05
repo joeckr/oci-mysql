@@ -32,6 +32,14 @@ spec:
         - name: mysql-storage
           persistentVolumeClaim:
             claimName: mysql-pvc
+        - name: mysql-run
+          emptyDir: {}
+        - name: mysql-log
+          emptyDir: {}
+        - name: mysql-files
+          emptyDir: {}
+        - name: mysql-tmp
+          emptyDir: {}
         {{- if .Values.initSchema.enabled }}
         - name: mysql-schema
           configMap:
@@ -66,6 +74,14 @@ spec:
           volumeMounts:
             - name: mysql-storage
               mountPath: /var/lib/mysql
+            - name: mysql-run
+              mountPath: /var/run/mysqld
+            - name: mysql-log
+              mountPath: /var/log/mysql
+            - name: mysql-files
+              mountPath: /var/lib/mysql-files
+            - name: mysql-tmp
+              mountPath: /tmp
             {{- if .Values.initSchema.enabled }}
             - name: mysql-schema
               mountPath: /docker-entrypoint-initdb.d/schema.sql
